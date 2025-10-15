@@ -9,19 +9,30 @@ public class Main {
         while (step != 0) {
             System.out.println("""
                     1. 2Likka o'tish
+                    2. 4 likka o'tish
                     0. Exit
                     """);
             step = sc.nextInt();
+            int res;
             if (step == 1) {
-                int res = 0;
-                int k = 1;
-                while (a > 0 ) {
-                    res += (a % 2) * k;
-                    a = a / 2;
-                    k *= 10;
-                }
+                res = change(a, 2);
                 System.out.println("2 likda : " + res);
             }
+            if (step == 2) {
+                res = change(a, 4);
+                System.out.println("4 likda : " + res);
+            }
         }
+    }
+
+    public static int change(int num, int a) {
+        int res = 0;
+        int k = 1;
+        while (num > 0 ) {
+            res += (num % a) * k;
+            num = num / 2;
+            k *= 10;
+        }
+        return res;
     }
 }
